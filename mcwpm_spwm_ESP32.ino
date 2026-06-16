@@ -143,7 +143,7 @@ void IRAM_ATTR MCPWM_ISR(void*) {
   else {                                          // semiciclo negativo
     GPIO.out_w1tc = HO2_BIT;                      // apaga rama positiva
     GPIO.out_w1ts = LO2_BIT;                      // abre retorno negativo
-    WRITE_PERI_REG(MCPWM_CMPR0_REG, 380 + sineVal);
+    WRITE_PERI_REG(MCPWM_CMPR0_REG, tmrRegVal + sineVal);
   }
 
   i++;
